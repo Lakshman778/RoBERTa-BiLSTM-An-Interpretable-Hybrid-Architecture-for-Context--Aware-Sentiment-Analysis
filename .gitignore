@@ -1,0 +1,5 @@
+*.zip
+*.csv
+models/
+results/
+__pycache__/
