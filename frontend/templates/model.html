@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Performance - SentiHybrid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://media.istockphoto.com/id/2182750888/photo/businessman-touches-customer-support-analyzing-graph-feedback-trends-response-times-customer.jpg?s=612x612&w=0&k=20&c=nL4sG_Iuyk-WbC4jWMlpXv-H_njTQvzvXStN6NB7VLA=');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen bg-gray-100">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-indigo-700 p-4 shadow-lg text-white">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <a href="#" class="text-2xl font-bold mb-4 md:mb-0">SentiHybrid</a>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/home"
+                    class="nav-link bg-blue-600 hover:bg-blue-700 py-2 px-6 rounded-full shadow-md">Dashboard</a>
+                <a href="/view" class="nav-link bg-purple-600 hover:bg-purple-700 py-2 px-6 rounded-full shadow-md">View
+                    Data</a>
+                <a href="/model" class="nav-link bg-green-600 hover:bg-green-700 py-2 px-6 rounded-full shadow-md">Model
+                    Performance</a>
+                <a href="/prediction"
+                    class="nav-link bg-purple-600 hover:bg-purple-700 py-2 px-6 rounded-full shadow-md">Prediction</a>
+                <a href="/" class="nav-link bg-gray-800 hover:bg-gray-900 py-2 px-6 rounded-full shadow-md">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <main class="flex-grow flex items-center justify-center p-6">
+        <div class="bg-white text-gray-800 rounded-lg shadow-2xl p-8 md:p-12 max-w-4xl w-full border border-gray-300">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 text-center">Model Performance</h1>
+            <p class="text-lg text-center text-gray-600 mb-8">Select a dataset and model to view classification metrics.
+            </p>
+
+            <!-- Form -->
+            <form method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label for="dataset" class="block font-semibold mb-2">Select Dataset</label>
+                    <select name="dataset" id="dataset" required class="w-full border border-gray-300 rounded-md p-3">
+                        <option value="">-- Choose Dataset --</option>
+                        <option value="imdb" {% if selected_dataset=='imdb' %}selected{% endif %}>IMDb</option>
+                        <option value="twitter" {% if selected_dataset=='twitter' %}selected{% endif %}>Twitter</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="model" class="block font-semibold mb-2">Select Model</label>
+                    <select name="model" id="model" required class="w-full border border-gray-300 rounded-md p-3">
+                        <option value="">-- Choose Model --</option>
+                        <option value="bilstm" {% if selected_model=='bilstm' %}selected{% endif %}>BiLSTM</option>
+                        <option value="roberta_bilstm" {% if selected_model=='roberta_bilstm' %}selected{% endif %}>
+                            RoBERTa + BiLSTM</option>
+                        <option value="distilbert_gru" {% if selected_model=='distilbert_gru' %}selected{% endif %}>
+                            DistilBERT + GRU</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2 text-center">
+                    <button type="submit"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-md shadow-lg">View
+                        Performance</button>
+                </div>
+            </form>
+            {% if headers and rows %}
+            <div class="bg-gray-50 border border-gray-300 rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-700">📋 Classification Report</h2>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm text-left border border-gray-300 rounded">
+                        <thead class="bg-gray-200 text-gray-700">
+                            <tr>
+                                {% for col in headers %}
+                                <th class="px-4 py-2 border">{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white text-gray-800">
+                            {% for row in rows %}
+                            <tr class="border-t">
+                                {% for cell in row %}
+                                <td class="px-4 py-2 border">{{ cell }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-indigo-700 p-4 text-center text-white shadow-inner">
+        <div class="container mx-auto">
+            <p>&copy; 2025 SentiHybrid Project. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

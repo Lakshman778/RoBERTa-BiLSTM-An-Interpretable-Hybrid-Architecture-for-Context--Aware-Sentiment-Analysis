@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - RoBERTa-BiLSTM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for background image and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Updated background image to a landscape placeholder for better fit */
+            background-image: url('https://media.istockphoto.com/id/1272744447/photo/keep-optimism-on-your-side.jpg?s=612x612&w=0&k=20&c=e-ZFXmCIKof_6G8pHHzstxtLueu3pezc_te_tJSvU2Q=');
+            background-size: cover;
+            /* Moved background image slightly down from the top */
+            background-position: center 60px; /* Adjust this value as needed */
+            background-attachment: fixed;
+            color: #ffffff; /* Default text color for elements outside the white box */
+        }
+        .bg-overlay {
+            /* Changed background to white with transparency */
+            background-color: rgba(255, 255, 255, 0.9); /* White overlay with transparency */
+            /* Text color for elements inside this box will be set via Tailwind classes on the div */
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-gray-900 bg-opacity-80 p-4 shadow-lg">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white mb-4 md:mb-0"> SentiHybrid </a>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/home" class="nav-link bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-full shadow-md">Dashboard</a>
+                <a href="/view" class="nav-link bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full shadow-md">View Data</a>
+                <a href="/model" class="nav-link bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-full shadow-md">Model Performance</a>
+                <a href="/prediction" class="nav-link bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full shadow-md">Prediction</a>
+                <a href="/" class="nav-link bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 rounded-full shadow-md">Logout</a>
+                <!-- Optional: Add a logout link if applicable -->
+                <!-- <a href="login.html" class="nav-link bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-full shadow-md">Logout</a> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <!-- Added text-gray-800 for dark text inside the white box -->
+        <div class="bg-overlay rounded-lg shadow-2xl p-8 md:p-12 max-w-4xl w-full text-center border border-gray-700 text-gray-800">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
+                Welcome to Our Webpage
+            </h1>
+            <!-- Re-added the paragraph with dark text for better visibility on white background -->
+            <p class="text-lg md:text-xl mb-8 leading-relaxed">
+                Explore the functionalities of our sentiment analysis model. From here, you can manage your data, analyze model performance, and make new predictions.
+            </p>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 bg-opacity-80 p-4 text-center text-gray-400 shadow-inner">
+        <div class="container mx-auto">
+            <p>&copy; 2025 RoBERTa-BiLSTM Project. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
